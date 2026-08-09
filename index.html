@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="kn-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MANASALI ಮಾಸ್ತರ — Learn English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-maroon: #7A0C2E;
+      --maroon-dark: #54061E;
+      --gold: #FFB703;
+      --gold-dark: #E0A100;
+      --accent-blue: #0284C7;
+      --accent-green: #16A34A;
+      --accent-orange: #EA580C;
+      --accent-purple: #7C3AED;
+      --accent-pink: #DB2777;
+      --bg-cream: #FFFDF5;
+      --card-bg: #FFFFFF;
+      --text-dark: #1E293B;
+      --text-muted: #64748B;
+      --border-light: #E2E8F0;
+      --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.07);
+      --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.1);
+      --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.15);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    
+    body {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* APP LAYOUT */
+    #app-container {
+      display: flex;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR NAVIGATION */
+    #sidebar {
+      width: 280px;
+      background: var(--primary-maroon);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 100;
+      transition: transform 0.3s ease;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .brand-header {
+      padding: 20px 16px;
+      background: var(--maroon-dark);
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .brand-header h1 {
+      font-size: 1.6rem;
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+
+    .brand-header p {
+      font-size: 0.75rem;
+      color: #FDE68A;
+      margin-top: 4px;
+    }
+
+    .nav-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      margin-bottom: 4px;
+      border-radius: var(--radius-sm);
+      color: #F1F5F9;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateX(4px);
+    }
+
+    .nav-item.active {
+      background: var(--gold);
+      color: var(--maroon-dark);
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(255, 183, 3, 0.3);
+    }
+
+    .nav-item .icon { font-size: 1.3rem; min-width: 28px; text-align: center; }
+
+    /* MAIN CONTENT AREA */
+    #main-content {
+      flex: 1;
+      margin-left: 280px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: var(--bg-cream);
+      transition: margin-left 0.3s ease;
+    }
+
+    /* TOP HEADER BAR */
+    .top-bar {
+      background: white;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      border-bottom: 2px solid #FEF08A;
+    }
+
+    .mobile-toggle {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      color: var(--primary-maroon);
+      cursor: pointer;
+    }
+
+    .user-stats-bar {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .stat-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFBEB;
+      border: 1.5px solid var(--gold);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--maroon-dark);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+
+    /* CONTENT MODULE SCREENS */
+    .module-screen {
+      display: none;
+      padding: 28px;
+      animation: fadeIn 0.3s ease-in-out forwards;
+    }
+
+    .module-screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .module-title {
+      font-size: 2rem;
+      color: var(--primary-maroon);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .module-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-size: 1rem;
+    }
+
+    /* DASHBOARD CARD GRID */
+    .grid-dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .dash-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid #F1F5F9;
+      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dash-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold);
+    }
+
+    .dash-card .card-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+
+    .dash-card h3 {
+      font-size: 1.2rem;
+      color: var(--primary-maroon);
+      margin-bottom: 6px;
+    }
+
+    .dash-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+      text-decoration: none;
+    }
+
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.12); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-maroon { background: var(--primary-maroon); color: white; }
+    .btn-gold { background: var(--gold); color: var(--maroon-dark); }
+    .btn-blue { background: var(--accent-blue); color: white; }
+    .btn-green { background: var(--accent-green); color: white; }
+    .btn-purple { background: var(--accent-purple); color: white; }
+    .btn-outline { background: transparent; border: 2px solid var(--primary-maroon); color: var(--primary-maroon); }
+
+    /* ALPHABET & CARDS GRID */
+    .letters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 16px;
+    }
+
+    .letter-card {
+      background: white;
+      border-radius: var(--radius-md);
+      padding: 16px 10px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid #E2E8F0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .letter-card:hover {
+      border-color: var(--gold);
+      transform: scale(1.05);
+      background: #FFFBEB;
+    }
+
+    .letter-card .main-let {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary-maroon);
+    }
+
+    .letter-card .sub-word {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .letter-card .card-emoji { font-size: 1.8rem; margin-top: 4px; }
+
+    /* WRITING CANVAS CONTAINER */
+    .writing-container {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      margin: 20px auto;
+      width: 100%;
+      max-width: 500px;
+      height: 280px;
+      border: 3px dashed var(--primary-maroon);
+      border-radius: var(--radius-md);
+      background: #FFFDF0;
+      touch-action: none;
+    }
+
+    #write-canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius-md);
+      cursor: crosshair;
+    }
+
+    .canvas-guide {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 11rem;
+      font-weight: 800;
+      color: rgba(122, 12, 46, 0.12);
+      pointer-events: none;
+      user-select: none;
+      font-family: sans-serif;
+    }
+
+    .canvas-tools {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    /* GAMES SUITE */
+    .game-box {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    .balloon-area {
+      position: relative;
+      height: 350px;
+      background: linear-gradient(180deg, #E0F2FE 0%, #BAE6FD 100%);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin: 20px 0;
+      border: 2px solid #0284C7;
+    }
+
+    .balloon {
+      position: absolute;
+      width: 70px;
+      height: 85px;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: inset -6px -6px 12px rgba(0,0,0,0.15);
+      animation: floatUp 6s linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% { bottom: -100px; }
+      100% { bottom: 380px; }
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 480px;
+      margin: 20px auto;
+    }
+
+    .memory-card {
+      height: 90px;
+      background: var(--primary-maroon);
+      color: white;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.3s;
+    }
+
+    .memory-card.flipped {
+      background: white;
+      color: var(--text-dark);
+      border: 2px solid var(--gold);
+      transform: rotateY(180deg);
+    }
+
+    /* AI CHATBOT INTERFACE */
+    .chat-container {
+      background: white;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      height: 520px;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background: var(--primary-maroon);
+      color: white;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #FAF8F5;
+    }
+
+    .msg-bubble {
+      max-width: 75%;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .msg-bot {
+      background: white;
+      color: var(--text-dark);
+      border: 1px solid #E2E8F0;
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-user {
+      background: var(--primary-maroon);
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-input-area {
+      padding: 14px;
+      background: white;
+      border-top: 1px solid #E2E8F0;
+      display: flex;
+      gap: 10px;
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      padding: 12px 16px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 24px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .chat-input-area input:focus {
+      border-color: var(--primary-maroon);
+    }
+
+    /* RHYMES & KARAOKE */
+    .rhyme-box {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .rhyme-line {
+      font-size: 1.4rem;
+      margin: 12px 0;
+      padding: 8px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .rhyme-line.active {
+      background: #FEF08A;
+      color: var(--maroon-dark);
+      font-weight: 700;
+      transform: scale(1.03);
+    }
+
+    /* MODAL POPUP */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 900px) {
+      #sidebar {
+        transform: translateX(-100%);
+      }
+      #sidebar.open {
+        transform: translateX(0);
+      }
+      #main-content {
+        margin-left: 0;
+      }
+      .mobile-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-container">
+    <!-- SIDEBAR NAV -->
+    <nav id="sidebar">
+      <div class="brand-header">
+        <h1>🌟 MANASALI<br>ಮಾಸ್ತರ</h1>
+        <p>Learn • Speak • Write • Master</p>
+      </div>
+      <div class="nav-scroll" id="nav-items-container">
+        <!-- JS injects nav items -->
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content">
+      <!-- TOP STATUS BAR -->
+      <header class="top-bar">
+        <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+        <div style="font-weight: 700; color: var(--primary-maroon); font-size: 1.1rem;" id="top-view-title">
+          🏠 Home Dashboard
+        </div>
+        <div class="user-stats-bar">
+          <div class="stat-badge" title="XP Points">
+            ⚡ <span id="stat-xp">0</span> XP
+          </div>
+          <div class="stat-badge" title="Current Level">
+            🏆 Lvl <span id="stat-level">1</span>
+          </div>
+          <div class="stat-badge" title="Daily Streak">
+            🔥 <span id="stat-streak">1</span> Days
+          </div>
+        </div>
+      </header>
+
+      <!-- MODULE 1: HOME / DASHBOARD -->
+      <section id="module-dashboard" class="module-screen active">
+        <div class="module-title">
+          <span>👑 Welcome, Super Learner!</span>
+        </div>
+        <p class="module-subtitle">Choose a activity card below to start your English learning journey today.</p>
+
+        <div style="background: linear-gradient(135deg, #7A0C2E 0%, #A21342 100%); color: white; padding: 24px; border-radius: var(--radius-lg); margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+          <div>
+            <h2 style="font-size: 1.5rem; color: var(--gold);">Today's Learning Target</h2>
+            <p style="margin-top: 4px; font-size: 0.95rem; opacity: 0.9;">Master 5 new sight words & write letter 'A'!</p>
+          </div>
+          <button class="btn btn-gold" onclick="switchModule('alphabet')">🚀 Start Learning</button>
+        </div>
+
+        <h3 style="color: var(--primary-maroon); margin-bottom: 12px; font-size: 1.2rem;">Explore Learning Modules</h3>
+        <div class="grid-dashboard" id="dashboard-cards-container">
+          <!-- JS dynamic dynamic dashboard tiles -->
+        </div>
+      </section>
+
+      <!-- MODULE 2: ALPHABET A-Z -->
+      <section id="module-alphabet" class="module-screen">
+        <div class="module-title">🔤 Alphabet A – Z</div>
+        <div class="module-subtitle">Click any letter to listen, speak and learn phonics!</div>
+        <div class="letters-grid" id="alphabet-grid"></div>
+      </section>
+
+      <!-- MODULE 3: VOWELS -->
+      <section id="module-vowels" class="module-screen">
+        <div class="module-title">🅰️ Vowels (A, E, I, O, U)</div>
+        <div class="module-subtitle">Explore short and long vowel sounds with interactive audio!</div>
+        <div id="vowels-content"></div>
+      </section>
+
+      <!-- MODULE 4: CONSONANTS -->
+      <section id="module-consonants" class="module-screen">
+        <div class="module-title">🔠 Consonants</div>
+        <div class="module-subtitle">Learn the 21 consonants of the English alphabet.</div>
+        <div class="letters-grid" id="consonants-grid"></div>
+      </section>
+
+      <!-- MODULE 5: PHONICS -->
+      <section id="module-phonics" class="module-screen">
+        <div class="module-title">🔊 Phonics & CVC Words</div>
+        <div class="module-subtitle">Master letter sounds and combine them into words!</div>
+        <div id="phonics-content"></div>
+      </section>
+
+      <!-- MODULE 6: DIGRAPHS -->
+      <section id="module-digraphs" class="module-screen">
+        <div class="module-title">🔗 Digraphs</div>
+        <div class="module-subtitle">Two letters that come together to make one unique sound!</div>
+        <div id="digraphs-content" class="grid-dashboard"></div>
+      </section>
+
+      <!-- MODULE 7: BLENDS -->
+      <section id="module-blends" class="module-screen">
+        <div class="module-title">🔤 Consonant Blends</div>
+        <div class="module-subtitle">Learn beginning consonant blends like BL, CL, BR, ST!</div>
+        <div id="blends-content" class="grid-dashboard"></div>
+      </section>
+
+      <!-- MODULE 8: VOCABULARY -->
+      <section id="module-vocabulary" class="module-screen">
+        <div class="module-title">📚 Basic Vocabulary</div>
+        <div class="module-subtitle">Learn everyday words with pictures and example sentences.</div>
+        <div style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 20px;" id="vocab-category-tabs"></div>
+        <div class="grid-dashboard" id="vocab-grid"></div>
+      </section>
+
+      <!-- MODULE 9: SIGHT WORDS -->
+      <section id="module-sightwords" class="module-screen">
+        <div class="module-title">👁️ Sight Words</div>
+        <div class="module-subtitle">Practice high-frequency English reading words.</div>
+        <div id="sightwords-container" class="game-box"></div>
+      </section>
+
+      <!-- MODULE 10: MATCH GAME -->
+      <section id="module-match" class="module-screen">
+        <div class="module-title">🖼️ Picture to Word Match</div>
+        <div class="module-subtitle">Click matching pairs of images and words!</div>
+        <div class="game-box" id="match-game-box"></div>
+      </section>
+
+      <!-- MODULE 11: VISUAL DICTIONARY -->
+      <section id="module-dictionary" class="module-screen">
+        <div class="module-title">🖼️ Visual Dictionary</div>
+        <div class="module-subtitle">Search words and hear their exact pronunciation and meaning.</div>
+        <div style="margin-bottom: 20px; display: flex; gap: 10px; max-width: 500px;">
+          <input type="text" id="dict-search-input" placeholder="🔍 Search word (e.g. Apple, Sun)..." style="flex:1; padding: 12px; border-radius: 12px; border: 2px solid #CBD5E1; font-family: inherit; font-size: 1rem;">
+        </div>
+        <div class="grid-dashboard" id="dict-grid"></div>
+      </section>
+
+      <!-- MODULE 12: DAILY SENTENCES -->
+      <section id="module-sentences" class="module-screen">
+        <div class="module-title">💬 Daily Sentences</div>
+        <div class="module-subtitle">Practice everyday English conversational phrases!</div>
+        <div id="sentences-list" style="display: flex; flex-direction: column; gap: 14px; max-width: 700px; margin: 0 auto;"></div>
+      </section>
+
+      <!-- MODULE 13: WRITING SKILL -->
+      <section id="module-writing" class="module-screen">
+        <div class="module-title">✍️ Interactive Writing Lab</div>
+        <div class="module-subtitle">Practice tracing and freehand writing on the HTML5 canvas!</div>
+        
+        <div class="writing-container">
+          <div style="display: flex; justify-content: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap;">
+            <select id="write-letter-select" style="padding: 8px 16px; border-radius: 8px; font-family: inherit; font-weight: 700; border: 2px solid var(--primary-maroon);" onchange="updateCanvasGuide()">
+              <!-- Options populated via JS -->
+            </select>
+            <button class="btn btn-outline" onclick="toggleCanvasGuide()">👁️ Toggle Guide</button>
+          </div>
+
+          <div class="canvas-wrapper">
+            <div class="canvas-guide" id="canvas-guide-text">A</div>
+            <canvas id="write-canvas" width="500" height="280"></canvas>
+          </div>
+
+          <div class="canvas-tools">
+            <button class="btn btn-maroon" onclick="clearWritingCanvas()">🗑️ Clear</button>
+            <button class="btn btn-blue" onclick="speakText(document.getElementById('write-letter-select').value)">🔊 Hear Sound</button>
+            <button class="btn btn-green" onclick="submitWriting()">⭐ Grade Writing</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 14: GAMES SUITE -->
+      <section id="module-games" class="module-screen">
+        <div class="module-title">🎮 Educational Games</div>
+        <div class="module-subtitle">Play fun games while strengthening your English skills!</div>
+        
+        <div style="display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap;">
+          <button class="btn btn-maroon" onclick="startBalloonGame()">🎈 Balloon Pop</button>
+          <button class="btn btn-blue" onclick="startMemoryGame()">🧠 Memory Cards</button>
+          <button class="btn btn-purple" onclick="startJumbleGame()">🔀 Jumble Words</button>
+        </div>
+
+        <div id="game-arena-container"></div>
+      </section>
+
+      <!-- MODULE 15: RHYMES -->
+      <section id="module-rhymes" class="module-screen">
+        <div class="module-title">🎵 Animated Educational Rhymes</div>
+        <div class="module-subtitle">Listen and sing along with original karaoke rhymes!</div>
+        <div class="rhyme-box" id="rhyme-box-container"></div>
+      </section>
+
+      <!-- MODULE 16: QUIZ -->
+      <section id="module-quiz" class="module-screen">
+        <div class="module-title">📝 10-Question Master Quiz</div>
+        <div class="module-subtitle">Test your English knowledge and earn badges!</div>
+        <div class="game-box" id="quiz-box-container"></div>
+      </section>
+
+      <!-- MODULE 17: PALINDROME -->
+      <section id="module-palindrome" class="module-screen">
+        <div class="module-title">🔄 Palindrome Explorer</div>
+        <div class="module-subtitle">A palindrome is a word that reads the same forward and backward!</div>
+        <div class="game-box" style="text-align: left;">
+          <h3 style="color: var(--primary-maroon); margin-bottom: 12px;">Test Any Word:</h3>
+          <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+            <input type="text" id="palin-input" placeholder="Type a word like MADAM or RACECAR..." style="flex:1; padding: 12px; border-radius: 12px; border: 2px solid #CBD5E1; font-family: inherit; font-size: 1rem;">
+            <button class="btn btn-maroon" onclick="checkPalindrome()">Check Word</button>
+          </div>
+          <div id="palin-result" style="font-size: 1.2rem; font-weight: 700; padding: 12px; border-radius: 12px; background: #F8FAFC;"></div>
+
+          <h3 style="color: var(--primary-maroon); margin-top: 24px; margin-bottom: 12px;">Popular Palindromes:</h3>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <span class="stat-badge" onclick="speakText('MADAM')">MADAM 🔊</span>
+            <span class="stat-badge" onclick="speakText('LEVEL')">LEVEL 🔊</span>
+            <span class="stat-badge" onclick="speakText('RADAR')">RADAR 🔊</span>
+            <span class="stat-badge" onclick="speakText('CIVIC')">CIVIC 🔊</span>
+            <span class="stat-badge" onclick="speakText('REFER')">REFER 🔊</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 18: AI MASTER -->
+      <section id="module-aimaster" class="module-screen">
+        <div class="module-title">🤖 MANASALI AI English Teacher</div>
+        <div class="module-subtitle">Ask your friendly assistant any question about English!</div>
+        
+        <div class="chat-container">
+          <div class="chat-header">
+            <span style="font-size: 1.8rem;">🤖</span>
+            <div>
+              <div style="font-weight: 700;">MANASALI Teacher Bot</div>
+              <div style="font-size: 0.75rem; opacity: 0.8;">Online • Ready to help!</div>
+            </div>
+          </div>
+          <div class="chat-messages" id="chat-msg-box">
+            <div class="msg-bubble msg-bot">
+              Hello! 👋 I am your MANASALI English Master teacher. You can ask me questions like:
+              <br>• <i>"What is a noun?"</i>
+              <br>• <i>"Give me an example of a vowel"</i>
+              <br>• <i>"How to spell Elephant?"</i>
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Type your English question here..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+            <button class="btn btn-maroon" onclick="sendChatMessage()">Send 🚀</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 19: PROGRESS DASHBOARD -->
+      <section id="module-progress" class="module-screen">
+        <div class="module-title">📊 Progress & Achievements</div>
+        <div class="module-subtitle">Track your learning streak, scores, and unlocked badges!</div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;">
+          <div class="game-box" style="text-align: left;">
+            <h3 style="color: var(--primary-maroon); margin-bottom: 12px;">🏆 Your Level Progress</h3>
+            <p style="font-size: 1.1rem; font-weight: 700;" id="prog-lvl-text">Level 1 — Beginner Explorer</p>
+            <div style="height: 16px; background: #E2E8F0; border-radius: 10px; margin: 16px 0; overflow: hidden;">
+              <div id="prog-xp-bar" style="height: 100%; width: 20%; background: var(--gold);"></div>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted);" id="prog-xp-sub">100 / 500 XP to next level</p>
+          </div>
+
+          <div class="game-box" style="text-align: left;">
+            <h3 style="color: var(--primary-maroon); margin-bottom: 12px;">🏅 Badges Earned</h3>
+            <div id="badges-container" style="display: flex; gap: 12px; flex-wrap: wrap;"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- GENERIC MODAL FOR LETTER DETAILS -->
+  <div class="modal-overlay" id="letter-modal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div style="font-size: 4rem; font-weight: 800; color: var(--primary-maroon);" id="modal-letter-title">A a</div>
+      <div style="font-size: 4rem; margin: 10px 0;" id="modal-letter-emoji">🍎</div>
+      <h3 style="font-size: 1.6rem; color: var(--text-dark);" id="modal-letter-word">Apple</h3>
+      <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px;" id="modal-letter-sound">Sound: /æ/</p>
+
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <button class="btn btn-maroon" id="modal-listen-btn">🔊 Listen Sound</button>
+        <button class="btn btn-green" onclick="switchModule('writing'); closeModal();">✍️ Write Letter</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* APP NAVIGATION DATA */
+    const NAV_ITEMS = [
+      { id: 'dashboard', name: 'Home Dashboard', icon: '🏠' },
+      { id: 'alphabet', name: 'Alphabet A-Z', icon: '🔤' },
+      { id: 'vowels', name: 'Vowels', icon: '🅰️' },
+      { id: 'consonants', name: 'Consonants', icon: '🔠' },
+      { id: 'phonics', name: 'Phonics & CVC', icon: '🔊' },
+      { id: 'digraphs', name: 'Digraphs', icon: '🔗' },
+      { id: 'blends', name: 'Blends', icon: '🔤' },
+      { id: 'vocabulary', name: 'Basic Vocabulary', icon: '📚' },
+      { id: 'sightwords', name: 'Sight Words', icon: '👁️' },
+      { id: 'match', name: 'Picture Match', icon: '🖼️' },
+      { id: 'dictionary', name: 'Visual Dictionary', icon: '📖' },
+      { id: 'sentences', name: 'Daily Sentences', icon: '💬' },
+      { id: 'writing', name: 'Writing Lab', icon: '✍️' },
+      { id: 'games', name: 'Games Suite', icon: '🎮' },
+      { id: 'rhymes', name: 'Educational Rhymes', icon: '🎵' },
+      { id: 'quiz', name: 'Master Quiz', icon: '📝' },
+      { id: 'palindrome', name: 'Palindrome', icon: '🔄' },
+      { id: 'aimaster', name: 'AI English Master', icon: '🤖' },
+      { id: 'progress', name: 'Progress Dashboard', icon: '📊' }
+    ];
+
+    /* ALPHABET DATA */
+    const ALPHABET_DATA = [
+      { letter: 'A', lower: 'a', word: 'Apple', emoji: '🍎', sound: '/æ/' },
+      { letter: 'B', lower: 'b', word: 'Ball', emoji: '⚽', sound: '/b/' },
+      { letter: 'C', lower: 'c', word: 'Cat', emoji: '🐱', sound: '/k/' },
+      { letter: 'D', lower: 'd', word: 'Dog', emoji: '🐶', sound: '/d/' },
+      { letter: 'E', lower: 'e', word: 'Elephant', emoji: '🐘', sound: '/e/' },
+      { letter: 'F', lower: 'f', word: 'Fish', emoji: '🐟', sound: '/f/' },
+      { letter: 'G', lower: 'g', word: 'Grapes', emoji: '🍇', sound: '/ɡ/' },
+      { letter: 'H', lower: 'h', word: 'House', emoji: '🏠', sound: '/h/' },
+      { letter: 'I', lower: 'i', word: 'Ice Cream', emoji: '🍦', sound: '/ɪ/' },
+      { letter: 'J', lower: 'j', word: 'Jug', emoji: '🏺', sound: '/dʒ/' },
+      { letter: 'K', lower: 'k', word: 'Kite', emoji: '🪁', sound: '/k/' },
+      { letter: 'L', lower: 'l', word: 'Lion', emoji: '🦁', sound: '/l/' },
+      { letter: 'M', lower: 'm', word: 'Monkey', emoji: '🐒', sound: '/m/' },
+      { letter: 'N', lower: 'n', word: 'Nest', emoji: '🪹', sound: '/n/' },
+      { letter: 'O', lower: 'o', word: 'Orange', emoji: '🍊', sound: '/ɒ/' },
+      { letter: 'P', lower: 'p', word: 'Parrot', emoji: '🦜', sound: '/p/' },
+      { letter: 'Q', lower: 'q', word: 'Queen', emoji: '👸', sound: '/kw/' },
+      { letter: 'R', lower: 'r', word: 'Rabbit', emoji: '🐰', sound: '/r/' },
+      { letter: 'S', lower: 's', word: 'Sun', emoji: '☀️', sound: '/s/' },
+      { letter: 'T', lower: 't', word: 'Tree', emoji: '🌳', sound: '/t/' },
+      { letter: 'U', lower: 'u', word: 'Umbrella', emoji: '☂️', sound: '/ʌ/' },
+      { letter: 'V', lower: 'v', word: 'Van', emoji: '🚐', sound: '/v/' },
+      { letter: 'W', lower: 'w', word: 'Watch', emoji: '⌚', sound: '/w/' },
+      { letter: 'X', lower: 'x', word: 'Xylophone', emoji: '🎼', sound: '/ks/' },
+      { letter: 'Y', lower: 'y', word: 'Yak', emoji: '🐂', sound: '/j/' },
+      { letter: 'Z', lower: 'z', word: 'Zebra', emoji: '🦓', sound: '/z/' }
+    ];
+
+    /* APP STATE */
+    let appState = {
+      xp: 120,
+      level: 1,
+      streak: 3,
+      badges: ['🏅 First Step', '🔊 Sound Learner'],
+      completedLessons: []
+    };
+
+    /* INITIALIZATION */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderNavigation();
+      renderDashboard();
+      renderAlphabet();
+      renderVowels();
+      renderConsonants();
+      renderPhonics();
+      renderDigraphs();
+      renderBlends();
+      renderVocabulary();
+      renderSightWords();
+      renderMatchGame();
+      renderDictionary();
+      renderSentences();
+      setupWritingLab();
+      renderRhymes();
+      renderQuiz();
+      renderProgress();
+      updateHeaderStats();
+    });
+
+    /* LOCAL STORAGE SYSTEM */
+    function loadState() {
+      const saved = localStorage.getItem('manasali_app_state');
+      if (saved) {
+        try { appState = JSON.parse(saved); } catch(e){}
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem('manasali_app_state', JSON.stringify(appState));
+      updateHeaderStats();
+    }
+
+    function addXP(points) {
+      appState.xp += points;
+      appState.level = Math.floor(appState.xp / 200) + 1;
+      saveState();
+    }
+
+    function updateHeaderStats() {
+      document.getElementById('stat-xp').innerText = appState.xp;
+      document.getElementById('stat-level').innerText = appState.level;
+      document.getElementById('stat-streak').innerText = appState.streak;
+    }
+
+    /* SPEECH SYNTHESIS ENGINE */
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 0.85; // Slightly slower for children
+        utterance.pitch = 1.1;
+        utterance.lang = 'en-US';
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    /* SIDEBAR TOGGLE */
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    /* NAVIGATION CONTROLLER */
+    function renderNavigation() {
+      const container = document.getElementById('nav-items-container');
+      container.innerHTML = NAV_ITEMS.map(item => `
+        <div class="nav-item ${item.id === 'dashboard' ? 'active' : ''}" id="nav-${item.id}" onclick="switchModule('${item.id}')">
+          <span class="icon">${item.icon}</span>
+          <span>${item.name}</span>
+        </div>
+      `).join('');
+    }
+
+    function switchModule(id) {
+      document.querySelectorAll('.module-screen').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+
+      const targetModule = document.getElementById(`module-${id}`);
+      const targetNav = document.getElementById(`nav-${id}`);
+
+      if (targetModule) targetModule.classList.add('active');
+      if (targetNav) targetNav.classList.add('active');
+
+      const navObj = NAV_ITEMS.find(n => n.id === id);
+      if (navObj) document.getElementById('top-view-title').innerText = `${navObj.icon} ${navObj.name}`;
+
+      if (window.innerWidth <= 900) {
+        document.getElementById('sidebar').classList.remove('open');
+      }
+
+      window.scrollTo(0, 0);
+    }
+
+    /* DASHBOARD RENDER */
+    function renderDashboard() {
+      const grid = document.getElementById('dashboard-cards-container');
+      const itemsToDisplay = NAV_ITEMS.filter(i => i.id !== 'dashboard');
+
+      grid.innerHTML = itemsToDisplay.map(item => `
+        <div class="dash-card" onclick="switchModule('${item.id}')">
+          <div class="card-icon">${item.icon}</div>
+          <h3>${item.name}</h3>
+          <p>Explore module & earn +10 XP</p>
+        </div>
+      `).join('');
+    }
+
+    /* ALPHABET MODULE */
+    function renderAlphabet() {
+      const grid = document.getElementById('alphabet-grid');
+      grid.innerHTML = ALPHABET_DATA.map(data => `
+        <div class="letter-card" onclick="openLetterModal('${data.letter}')">
+          <div class="main-let">${data.letter} ${data.lower}</div>
+          <div class="card-emoji">${data.emoji}</div>
+          <div class="sub-word">${data.word}</div>
+        </div>
+      `).join('');
+    }
+
+    function openLetterModal(letterChar) {
+      const data = ALPHABET_DATA.find(d => d.letter === letterChar);
+      if (!data) return;
+
+      document.getElementById('modal-letter-title').innerText = `${data.letter} ${data.lower}`;
+      document.getElementById('modal-letter-emoji').innerText = data.emoji;
+      document.getElementById('modal-letter-word').innerText = data.word;
+      document.getElementById('modal-letter-sound').innerText = `Phonic Sound: ${data.sound}`;
+
+      const listenBtn = document.getElementById('modal-listen-btn');
+      listenBtn.onclick = () => {
+        speakText(`${data.letter}, ${data.word}`);
+        addXP(5);
+      };
+
+      document.getElementById('letter-modal').classList.add('active');
+      speakText(`${data.letter}... ${data.word}`);
+    }
+
+    function closeModal() {
+      document.getElementById('letter-modal').classList.remove('active');
+    }
+
+    /* VOWELS MODULE */
+    function renderVowels() {
+      const container = document.getElementById('vowels-content');
+      const vowels = [
+        { char: 'A', short: 'Apple 🍎, Cat 🐱', long: 'Cake 🎂, Name 📛' },
+        { char: 'E', short: 'Egg 🥚, Bed 🛏️', long: 'Tree 🌳, Key 🔑' },
+        { char: 'I', short: 'Ink 🖋️, Pig 🐷', long: 'Bike 🚲, Kite 🪁' },
+        { char: 'O', short: 'Orange 🍊, Hot ☕', long: 'Home 🏠, Nose 👃' },
+        { char: 'U', short: 'Umbrella ☂️, Sun ☀️', long: 'Cube 🧊, Cute 🐱' }
+      ];
+
+      container.innerHTML = `
+        <div class="grid-dashboard">
+          ${vowels.map(v => `
+            <div class="dash-card" style="text-align:left; align-items:flex-start;" onclick="speakText('${v.char}... Short sound: ${v.short}. Long sound: ${v.long}')">
+              <div style="font-size:2.5rem; font-weight:800; color:var(--primary-maroon);">${v.char} ${v.char.toLowerCase()}</div>
+              <p style="margin-top:8px;"><strong>Short Sound:</strong> ${v.short}</p>
+              <p style="margin-top:4px;"><strong>Long Sound:</strong> ${v.long}</p>
+              <button class="btn btn-blue" style="margin-top:12px; width:100%;">🔊 Listen Vowel</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /* CONSONANTS MODULE */
+    function renderConsonants() {
+      const grid = document.getElementById('consonants-grid');
+      const consonants = ALPHABET_DATA.filter(d => !['A','E','I','O','U'].includes(d.letter));
+
+      grid.innerHTML = consonants.map(data => `
+        <div class="letter-card" onclick="speakText('${data.letter}... ${data.word}'); addXP(5);">
+          <div class="main-let">${data.letter} ${data.lower}</div>
+          <div class="card-emoji">${data.emoji}</div>
+          <div class="sub-word">${data.word}</div>
+        </div>
+      `).join('');
+    }
+
+    /* PHONICS MODULE */
+    function renderPhonics() {
+      const container = document.getElementById('phonics-content');
+      const cvcWords = [
+        { word: 'CAT', parts: '/k/ /æ/ /t/', emoji: '🐱' },
+        { word: 'DOG', parts: '/d/ /ɒ/ /ɡ/', emoji: '🐶' },
+        { word: 'SUN', parts: '/s/ /ʌ/ /n/', emoji: '☀️' },
+        { word: 'PEN', parts: '/p/ /e/ /n/', emoji: '🖊️' },
+        { word: 'BUS', parts: '/b/ /ʌ/ /s/', emoji: '🚌' }
+      ];
+
+      container.innerHTML = `
+        <h3 style="color:var(--primary-maroon); margin-bottom:12px;">CVC Sound Blends (Consonant-Vowel-Consonant)</h3>
+        <div class="grid-dashboard">
+          ${cvcWords.map(w => `
+            <div class="dash-card" onclick="speakText('${w.word}')">
+              <div class="card-icon">${w.emoji}</div>
+              <h3 style="font-size:1.8rem; letter-spacing:2px;">${w.word}</h3>
+              <p style="font-size:1.1rem; color:var(--accent-blue); font-weight:700; margin-top:4px;">${w.parts}</p>
+              <button class="btn btn-maroon" style="margin-top:12px;">🔊 Blend Sound</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /* DIGRAPHS */
+    function renderDigraphs() {
+      const container = document.getElementById('digraphs-content');
+      const items = [
+        { dig: 'SH', example: 'Ship 🚢', sound: 'sh sound in ship' },
+        { dig: 'CH', example: 'Chair 🪑', sound: 'ch sound in chair' },
+        { dig: 'TH', example: 'Thumb 👍', sound: 'th sound in thumb' },
+        { dig: 'PH', example: 'Phone 📱', sound: 'ph sound in phone' },
+        { dig: 'WH', example: 'Whale 🐋', sound: 'wh sound in whale' },
+        { dig: 'CK', example: 'Duck 🦆', sound: 'ck sound in duck' }
+      ];
+
+      container.innerHTML = items.map(item => `
+        <div class="dash-card" onclick="speakText('${item.dig}... ${item.example}')">
+          <div style="font-size:2.5rem; font-weight:800; color:var(--primary-maroon);">${item.dig}</div>
+          <h3 style="margin-top:8px;">${item.example}</h3>
+          <button class="btn btn-gold" style="margin-top:12px; width:100%;">🔊 Listen Digraph</button>
+        </div>
+      `).join('');
+    }
+
+    /* BLENDS */
+    function renderBlends() {
+      const container = document.getElementById('blends-content');
+      const items = [
+        { blend: 'BL', example: 'Blue 💙' },
+        { blend: 'CL', example: 'Clock ⏰' },
+        { blend: 'FL', example: 'Flower 🌸' },
+        { blend: 'BR', example: 'Bread 🍞' },
+        { blend: 'CR', example: 'Crown 👑' },
+        { blend: 'ST', example: 'Star ⭐️' }
+      ];
+
+      container.innerHTML = items.map(item => `
+        <div class="dash-card" onclick="speakText('${item.blend}... ${item.example}')">
+          <div style="font-size:2.5rem; font-weight:800; color:var(--accent-purple);">${item.blend}</div>
+          <h3 style="margin-top:8px;">${item.example}</h3>
+          <button class="btn btn-purple" style="margin-top:12px; width:100%;">🔊 Listen Blend</button>
+        </div>
+      `).join('');
+    }
+
+    /* VOCABULARY MODULE */
+    const VOCAB_DATA = {
+      Animals: [
+        { word: 'Lion', emoji: '🦁', sentence: 'The lion is the king of the jungle.' },
+        { word: 'Elephant', emoji: '🐘', sentence: 'The elephant has big ears.' },
+        { word: 'Dog', emoji: '🐶', sentence: 'The dog barks joyfully.' }
+      ],
+      Fruits: [
+        { word: 'Apple', emoji: '🍎', sentence: 'An apple a day keeps the doctor away.' },
+        { word: 'Banana', emoji: '🍌', sentence: 'Bananas are sweet and yellow.' },
+        { word: 'Mango', emoji: '🥭', sentence: 'Mango is a delicious summer fruit.' }
+      ],
+      Colors: [
+        { word: 'Red', emoji: '🔴', sentence: 'Red is the color of a ripe strawberry.' },
+        { word: 'Blue', emoji: '🔵', sentence: 'The sky is clear and blue.' },
+        { word: 'Green', emoji: '🟢', sentence: 'Grass is green and fresh.' }
+      ]
+    };
+
+    function renderVocabulary() {
+      const tabs = document.getElementById('vocab-category-tabs');
+      tabs.innerHTML = Object.keys(VOCAB_DATA).map((cat, idx) => `
+        <button class="btn ${idx === 0 ? 'btn-maroon' : 'btn-outline'}" onclick="showVocabCategory('${cat}', this)">${cat}</button>
+      `).join('');
+
+      showVocabCategory('Animals');
+    }
+
+    function showVocabCategory(category, btnEl) {
+      if (btnEl) {
+        document.querySelectorAll('#vocab-category-tabs .btn').forEach(b => b.className = 'btn btn-outline');
+        btnEl.className = 'btn btn-maroon';
+      }
+
+      const grid = document.getElementById('vocab-grid');
+      const items = VOCAB_DATA[category] || [];
+
+      grid.innerHTML = items.map(item => `
+        <div class="dash-card" onclick="speakText('${item.word}. ${item.sentence}')">
+          <div class="card-icon">${item.emoji}</div>
+          <h3>${item.word}</h3>
+          <p style="margin-top:4px; font-style:italic;">"${item.sentence}"</p>
+          <button class="btn btn-maroon" style="margin-top:12px; width:100%;">🔊 Speak Word</button>
+        </div>
+      `).join('');
+    }
+
+    /* SIGHT WORDS */
+    const SIGHT_WORDS = ['the', 'is', 'and', 'a', 'to', 'in', 'you', 'that', 'it', 'he', 'was', 'for', 'on', 'are', 'as', 'with'];
+    let currentSightIdx = 0;
+
+    function renderSightWords() {
+      const container = document.getElementById('sightwords-container');
+      const word = SIGHT_WORDS[currentSightIdx];
+
+      container.innerHTML = `
+        <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 8px;">Flashcard ${currentSightIdx + 1} of ${SIGHT_WORDS.length}</div>
+        <div style="font-size: 4.5rem; font-weight: 800; color: var(--primary-maroon); margin: 20px 0;">${word}</div>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <button class="btn btn-outline" onclick="prevSightWord()">◀ Previous</button>
+          <button class="btn btn-maroon" onclick="speakText('${word}')">🔊 Listen</button>
+          <button class="btn btn-green" onclick="nextSightWord()">Next ▶</button>
+        </div>
+      `;
+    }
+
+    function prevSightWord() {
+      currentSightIdx = (currentSightIdx - 1 + SIGHT_WORDS.length) % SIGHT_WORDS.length;
+      renderSightWords();
+    }
+
+    function nextSightWord() {
+      currentSightIdx = (currentSightIdx + 1) % SIGHT_WORDS.length;
+      addXP(2);
+      renderSightWords();
+    }
+
+    /* PICTURE MATCH GAME */
+    function renderMatchGame() {
+      const box = document.getElementById('match-game-box');
+      box.innerHTML = `
+        <h3 style="color:var(--primary-maroon); margin-bottom:16px;">Match Word to Emoji</h3>
+        <div style="display:flex; justify-content:space-around; align-items:center; flex-wrap:wrap; gap:20px;">
+          <div style="font-size:5rem;">🍎</div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <button class="btn btn-outline" onclick="checkMatchAnswer(false)">Banana</button>
+            <button class="btn btn-outline" onclick="checkMatchAnswer(true)">Apple</button>
+            <button class="btn btn-outline" onclick="checkMatchAnswer(false)">Orange</button>
+          </div>
+        </div>
+        <div id="match-feedback" style="margin-top:20px; font-weight:700;"></div>
+      `;
+    }
+
+    function checkMatchAnswer(isCorrect) {
+      const fb = document.getElementById('match-feedback');
+      if (isCorrect) {
+        fb.innerHTML = `<span style="color:var(--accent-green);">🎉 Correct! +10 XP</span>`;
+        speakText('Correct! That is an Apple');
+        addXP(10);
+      } else {
+        fb.innerHTML = `<span style="color:var(--accent-orange);">❌ Try again!</span>`;
+        speakText('Try again');
+      }
+    }
+
+    /* VISUAL DICTIONARY */
+    function renderDictionary() {
+      const grid = document.getElementById('dict-grid');
+      grid.innerHTML = ALPHABET_DATA.map(item => `
+        <div class="dash-card" style="text-align:left; align-items:flex-start;" onclick="speakText('${item.word}. ${item.word} starts with letter ${item.letter}')">
+          <div style="display:flex; justify-content:space-between; width:100%;">
+            <span style="font-size:2rem;">${item.emoji}</span>
+            <span style="font-weight:800; color:var(--primary-maroon); font-size:1.4rem;">${item.word}</span>
+          </div>
+          <p style="margin-top:8px; font-size:0.9rem; color:var(--text-muted);">Phonic: ${item.sound}</p>
+          <button class="btn btn-maroon" style="margin-top:10px; width:100%;">🔊 Read Word</button>
+        </div>
+      `).join('');
+
+      document.getElementById('dict-search-input').oninput = (e) => {
+        const query = e.target.value.toLowerCase();
+        const filtered = ALPHABET_DATA.filter(d => d.word.toLowerCase().includes(query));
+        grid.innerHTML = filtered.map(item => `
+          <div class="dash-card" style="text-align:left; align-items:flex-start;" onclick="speakText('${item.word}')">
+            <div style="display:flex; justify-content:space-between; width:100%;">
+              <span style="font-size:2rem;">${item.emoji}</span>
+              <span style="font-weight:800; color:var(--primary-maroon); font-size:1.4rem;">${item.word}</span>
+            </div>
+            <p style="margin-top:8px; font-size:0.9rem; color:var(--text-muted);">Phonic: ${item.sound}</p>
+            <button class="btn btn-maroon" style="margin-top:10px; width:100%;">🔊 Read Word</button>
+          </div>
+        `).join('');
+      };
+    }
+
+    /* DAILY SENTENCES */
+    function renderSentences() {
+      const list = document.getElementById('sentences-list');
+      const phrases = [
+        { english: 'Good morning!', kannada: 'ಶುಭೋದಯ!' },
+        { english: 'How are you?', kannada: 'ನೀವು ಹೇಗಿದ್ದೀರಿ?' },
+        { english: 'I am fine, thank you.', kannada: 'ನಾನ್ ಚೆನ್ನಾಗಿದ್ದೇನೆ, ಧನ್ಯವಾದಗಳು.' },
+        { english: 'What is your name?', kannada: 'ನಿಮ್ಮ ಹೆಸರೇನು?' },
+        { english: 'My name is Student.', kannada: 'ನನ್ನ ಹೆಸರು ವಿದ್ಯಾರ್ಥಿ.' }
+      ];
+
+      list.innerHTML = phrases.map(p => `
+        <div class="dash-card" style="flex-direction:row; justify-content:space-between; text-align:left; padding:16px 20px;" onclick="speakText('${p.english}')">
+          <div>
+            <div style="font-size:1.2rem; font-weight:700; color:var(--primary-maroon);">${p.english}</div>
+            <div style="font-size:0.9rem; color:var(--text-muted); margin-top:2px;">${p.kannada}</div>
+          </div>
+          <button class="btn btn-gold">🔊 Listen</button>
+        </div>
+      `).join('');
+    }
+
+    /* WRITING LAB (CANVAS) */
+    let canvas, ctx, isDrawing = false;
+
+    function setupWritingLab() {
+      const select = document.getElementById('write-letter-select');
+      select.innerHTML = ALPHABET_DATA.map(d => `<option value="${d.letter}">${d.letter} (${d.word})</option>`).join('');
+
+      canvas = document.getElementById('write-canvas');
+      ctx = canvas.getContext('2d');
+
+      ctx.lineWidth = 12;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#7A0C2E';
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', draw);
+      canvas.addEventListener('mouseup', stopDraw);
+
+      canvas.addEventListener('touchstart', (e) => {
+        const touch = e.touches[0];
+        const rect = canvas.getBoundingClientRect();
+        startDraw({ clientX: touch.clientX, clientY: touch.clientY });
+      });
+
+      canvas.addEventListener('touchmove', (e) => {
+        const touch = e.touches[0];
+        draw({ clientX: touch.clientX, clientY: touch.clientY });
+      });
+
+      canvas.addEventListener('touchend', stopDraw);
+    }
+
+    function getCanvasCoords(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
+      };
+    }
+
+    function startDraw(e) {
+      isDrawing = true;
+      const coords = getCanvasCoords(e);
+      ctx.beginPath();
+      ctx.moveTo(coords.x, coords.y);
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      const coords = getCanvasCoords(e);
+      ctx.lineTo(coords.x, coords.y);
+      ctx.stroke();
+    }
+
+    function stopDraw() { isDrawing = false; }
+
+    function clearWritingCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function updateCanvasGuide() {
+      const val = document.getElementById('write-letter-select').value;
+      document.getElementById('canvas-guide-text').innerText = val;
+      clearWritingCanvas();
+    }
+
+    function toggleCanvasGuide() {
+      const guide = document.getElementById('canvas-guide-text');
+      guide.style.display = (guide.style.display === 'none') ? 'block' : 'none';
+    }
+
+    function submitWriting() {
+      addXP(15);
+      speakText('Great job writing!');
+      alert('🌟 Beautiful Writing! You earned +15 XP!');
+      clearWritingCanvas();
+    }
+
+    /* GAMES SUITE */
+    function startBalloonGame() {
+      const arena = document.getElementById('game-arena-container');
+      arena.innerHTML = `
+        <div class="game-box">
+          <h3 style="color:var(--primary-maroon);">🎈 Pop the balloon containing word: <span style="color:var(--accent-blue);" id="target-balloon-word">CAT</span></h3>
+          <div class="balloon-area" id="balloon-field"></div>
+        </div>
+      `;
+
+      const words = ['CAT', 'DOG', 'SUN', 'BUS', 'HAT'];
+      const colors = ['#EA580C', '#0284C7', '#16A34A', '#7C3AED', '#DB2777'];
+      const field = document.getElementById('balloon-field');
+
+      words.forEach((w, i) => {
+        const b = document.createElement('div');
+        b.className = 'balloon';
+        b.style.backgroundColor = colors[i];
+        b.style.left = `${15 + i * 18}%`;
+        b.style.animationDelay = `${i * 0.8}s`;
+        b.innerText = w;
+        b.onclick = () => {
+          if (w === 'CAT') {
+            speakText('Pop! Excellent!');
+            addXP(10);
+            b.style.display = 'none';
+            alert('🎉 You popped the correct word CAT! +10 XP');
+          } else {
+            speakText('Try another balloon');
+          }
+        };
+        field.appendChild(b);
+      });
+    }
+
+    function startMemoryGame() {
+      const arena = document.getElementById('game-arena-container');
+      arena.innerHTML = `
+        <div class="game-box">
+          <h3 style="color:var(--primary-maroon);">🧠 Memory Matching Cards</h3>
+          <div class="memory-grid">
+            <div class="memory-card" onclick="this.classList.toggle('flipped'); this.innerText = this.classList.contains('flipped') ? '🍎' : '?';">?</div>
+            <div class="memory-card" onclick="this.classList.toggle('flipped'); this.innerText = this.classList.contains('flipped') ? 'Apple' : '?';">?</div>
+            <div class="memory-card" onclick="this.classList.toggle('flipped'); this.innerText = this.classList.contains('flipped') ? '🐶' : '?';">?</div>
+            <div class="memory-card" onclick="this.classList.toggle('flipped'); this.innerText = this.classList.contains('flipped') ? 'Dog' : '?';">?</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function startJumbleGame() {
+      const arena = document.getElementById('game-arena-container');
+      arena.innerHTML = `
+        <div class="game-box">
+          <h3 style="color:var(--primary-maroon);">🔀 Unscramble the Word: <span style="color:var(--accent-purple);">T A C</span></h3>
+          <div style="margin:20px 0;">
+            <input type="text" id="jumble-in" placeholder="Type correct word..." style="padding:10px; border-radius:8px; border:2px solid #CBD5E1; font-family:inherit;">
+            <button class="btn btn-purple" onclick="if(document.getElementById('jumble-in').value.toUpperCase()==='CAT'){ alert('🎉 Correct! CAT'); addXP(10); } else { alert('Try again!'); }">Submit</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* RHYMES */
+    function renderRhymes() {
+      const box = document.getElementById('rhyme-box-container');
+      box.innerHTML = `
+        <h3 style="color:var(--primary-maroon); font-size:1.5rem; margin-bottom:12px;">🎵 The Alphabet Sound Song</h3>
+        <div class="rhyme-line active">A is for Apple, /æ/ /æ/ Apple! 🍎</div>
+        <div class="rhyme-line">B is for Ball, /b/ /b/ Ball! ⚽</div>
+        <div class="rhyme-line">C is for Cat, /k/ /k/ Cat! 🐱</div>
+        <div class="rhyme-line">D is for Dog, /d/ /d/ Dog! 🐶</div>
+        <button class="btn btn-maroon" style="margin-top:20px;" onclick="speakText('A is for Apple, Apple! B is for Ball, Ball! C is for Cat, Cat! D is for Dog, Dog!')">▶ Play Rhyme Audio</button>
+      `;
+    }
+
+    /* QUIZ MODULE */
+    function renderQuiz() {
+      const container = document.getElementById('quiz-box-container');
+      container.innerHTML = `
+        <h3 style="color:var(--primary-maroon); margin-bottom:12px;">Question 1 of 10</h3>
+        <p style="font-size:1.2rem; font-weight:700; margin-bottom:20px;">Which letter is a Vowel?</p>
+        <div style="display:flex; flex-direction:column; gap:12px; max-width:300px; margin:0 auto;">
+          <button class="btn btn-outline" onclick="submitQuizAnswer(false)">B</button>
+          <button class="btn btn-outline" onclick="submitQuizAnswer(true)">E</button>
+          <button class="btn btn-outline" onclick="submitQuizAnswer(false)">K</button>
+        </div>
+        <div id="quiz-msg" style="margin-top:16px; font-weight:700;"></div>
+      `;
+    }
+
+    function submitQuizAnswer(isCorrect) {
+      const msg = document.getElementById('quiz-msg');
+      if (isCorrect) {
+        msg.innerHTML = `<span style="color:var(--accent-green);">🎉 Excellent! 'E' is a Vowel! +20 XP</span>`;
+        speakText('Excellent answer!');
+        addXP(20);
+      } else {
+        msg.innerHTML = `<span style="color:var(--accent-orange);">❌ Incorrect, try again!</span>`;
+      }
+    }
+
+    /* PALINDROME CHECKER */
+    function checkPalindrome() {
+      const input = document.getElementById('palin-input').value.trim().toLowerCase();
+      const res = document.getElementById('palin-result');
+      if (!input) return;
+
+      const reversed = input.split('').reverse().join('');
+      if (input === reversed) {
+        res.innerHTML = `<span style="color:var(--accent-green);">🎉 Yes! "${input.toUpperCase()}" is a Palindrome!</span>`;
+        speakText(`${input} is a palindrome!`);
+        addXP(10);
+      } else {
+        res.innerHTML = `<span style="color:var(--accent-orange);">❌ No, "${input.toUpperCase()}" backwards is "${reversed.toUpperCase()}".</span>`;
+      }
+    }
+
+    /* AI CHATBOT SYSTEM */
+    function sendChatMessage() {
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const msgBox = document.getElementById('chat-msg-box');
+      
+      // Append user msg
+      const userDiv = document.createElement('div');
+      userDiv.className = 'msg-bubble msg-user';
+      userDiv.innerText = text;
+      msgBox.appendChild(userDiv);
+
+      input.value = '';
+
+      // Generate bot response
+      setTimeout(() => {
+        const botDiv = document.createElement('div');
+        botDiv.className = 'msg-bubble msg-bot';
+        
+        let reply = "That's a fantastic question! Keep practicing your English everyday and you will become a Master!";
+        const q = text.toLowerCase();
+
+        if (q.includes('noun')) {
+          reply = "A Noun is a word that names a person, place, animal, or thing! Example: Dog 🐶, School 🏫, Apple 🍎.";
+        } else if (q.includes('vowel')) {
+          reply = "The 5 English vowels are A, E, I, O, and U!";
+        } else if (q.includes('hello') || q.includes('hi')) {
+          reply = "Hello there, young master! Ready to learn English today?";
+        }
+
+        botDiv.innerText = reply;
+        msgBox.appendChild(botDiv);
+        msgBox.scrollTop = msgBox.scrollHeight;
+        speakText(reply);
+      }, 600);
+    }
+
+    /* PROGRESS DASHBOARD */
+    function renderProgress() {
+      document.getElementById('prog-lvl-text').innerText = `Level ${appState.level} — English Explorer`;
+      const badgesBox = document.getElementById('badges-container');
+      badgesBox.innerHTML = appState.badges.map(b => `<span class="stat-badge">${b}</span>`).join('');
+    }
+  </script>
+</body>
+</html>
